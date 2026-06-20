@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🚀 AI Resume Analyzer</h1>
+        <p class="subtitle">
+            Upload your resume and get ATS score, strengths, missing skills and interview tips.
+        </p>
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+            <input type="file" id="resume" name="resume" required>
+            <span id="file-name">No file selected</span>
+
+            <button type="submit">
+                Analyze Resume
+            </button>
+
+        </form>
+
+        {% if result %}
+        <div class="result-card">
+
+            <h2>Analysis Result</h2>
+
+            <pre>{{ result }}</pre>
+
+        </div>
+        {% endif %}
+
+    </div>
+
+    <script>
+
+        document.getElementById("resume").addEventListener("change", function () {
+
+            let fileName = "No file selected";
+
+            if (this.files.length > 0) {
+                fileName = "✅ " + this.files[0].name + " Uploaded";
+            }
+
+            document.getElementById("file-name").textContent = fileName;
+
+        });
+
+    </script>
+
+</body>
+
+</html>
